@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>داشبورد مناسك الحج التفاعلي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;800;900&family=Readex+Pro:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --bg: #f5f0e8;
+  --surface: rgba(255, 252, 247, 0.9);
+  --surface-solid: #fffaf3;
+  --ink: #182126;
+  --muted: #667172;
+  --line: rgba(24, 33, 38, 0.13);
+  --emerald: #12665a;
+  --emerald-dark: #0c403d;
+  --gold: #c4903f;
+  --coral: #b95e4a;
+  --indigo: #294568;
+  --sand: #ead7bd;
+  --shadow: 0 22px 60px rgba(31, 46, 50, 0.13);
+  --radius: 8px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Cairo", sans-serif;
+  color: var(--ink);
+  background:
+    linear-gradient(115deg, rgba(18, 102, 90, 0.13), transparent 35%),
+    linear-gradient(245deg, rgba(185, 94, 74, 0.12), transparent 32%),
+    linear-gradient(180deg, #f7f3ed 0%, #eee2d2 100%);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(24, 33, 38, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(24, 33, 38, 0.04) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent 70%);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  border: 0;
+}
+
+.page-shell {
+  position: relative;
+  width: min(1240px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 22px 0 38px;
+}
+
+.hero,
+.control-band,
+.side-panel,
+.journey-panel,
+.step-detail,
+.route-card,
+.media-section,
+.note-panel,
+.footer {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(16px);
+}
+
+.hero {
+  min-height: 520px;
+  display: grid;
+  grid-template-columns: minmax(340px, 0.88fr) minmax(0, 1.12fr);
+  overflow: hidden;
+}
+
+.hero-media {
+  position: relative;
+  min-height: 520px;
+}
+
+.hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(18, 33, 38, 0.58), transparent 62%);
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(28px, 5vw, 58px);
+}
+
+.eyebrow,
+.section-title p,
+#video-kicker {
+  margin: 0 0 9px;
+  color: var(--coral);
+  font-weight: 900;
+  font-size: 0.88rem;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: "Readex Pro", "Cairo", sans-serif;
+  line-height: 1.18;
+  letter-spacing: 0;
+}
+
+h1 {
+  max-width: 12ch;
+  font-size: clamp(2.65rem, 7vw, 6.3rem);
+  color: var(--emerald-dark);
+}
+
+.hero-text {
+  max-width: 66ch;
+  margin: 20px 0 0;
+  color: #3c494b;
+  font-size: 1.08rem;
+  line-height: 1.9;
+}
+
+.hero-actions,
+.hero-stats,
+.rite-switcher,
+.day-filter,
+.timeline,
+.tags,
+.step-actions,
+.gallery,
+.route-map {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hero-actions {
+  margin-top: 28px;
+}
+
+.primary-btn,
+.ghost-btn,
+.chip,
+.timeline-item,
+.gallery-card,
+.route-node,
+.quiz button,
+.text-btn {
+  min-height: 44px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease, color 160ms ease;
+}
+
+.primary-btn,
+.ghost-btn {
+  padding: 12px 18px;
+  font-weight: 900;
+}
+
+.primary-btn {
+  background: var(--emerald);
+  color: #fff;
+}
+
+.ghost-btn {
+  color: var(--emerald-dark);
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(18, 102, 90, 0.18);
+}
+
+.primary-btn:hover,
+.ghost-btn:hover,
+.chip:hover,
+.timeline-item:hover,
+.gallery-card:hover,
+.route-node:hover,
+.quiz button:hover,
+.text-btn:hover {
+  transform: translateY(-2px);
+}
+
+.hero-stats {
+  margin-top: 34px;
+}
+
+.hero-stats article {
+  min-width: 138px;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.hero-stats span,
+.progress-box span,
+.timeline-item small,
+.detail-meta span,
+.gallery-card span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+.hero-stats strong {
+  display: block;
+  margin-top: 5px;
+  color: var(--indigo);
+  font-size: 1.7rem;
+}
+
+.control-band,
+.dashboard-grid,
+.detail-layout,
+.media-section,
+.knowledge-grid,
+.footer {
+  margin-top: 18px;
+}
+
+.control-band {
+  display: grid;
+  grid-template-columns: minmax(210px, 0.55fr) minmax(300px, 0.85fr) minmax(0, 1.1fr);
+  gap: 18px;
+  align-items: center;
+  padding: 22px;
+}
+
+.section-title h2 {
+  font-size: clamp(1.45rem, 2.3vw, 2.2rem);
+}
+
+.section-title.compact h2 {
+  font-size: 1.18rem;
+}
+
+.chip {
+  padding: 10px 14px;
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  font-weight: 900;
+}
+
+.chip.active {
+  background: var(--emerald);
+  border-color: var(--emerald);
+  color: #fff;
+}
+
+.rite-output {
+  margin: 0;
+  padding: 16px;
+  border: 1px solid rgba(196, 144, 63, 0.35);
+  background: rgba(255, 248, 237, 0.74);
+  border-radius: var(--radius);
+}
+
+.rite-output h3 {
+  color: var(--indigo);
+  font-size: 1.15rem;
+}
+
+.rite-output p,
+.step-detail p,
+.video-copy p,
+.footer p,
+.note-panel li {
+  color: var(--muted);
+  line-height: 1.85;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.side-panel,
+.journey-panel,
+.step-detail,
+.route-card,
+.media-section,
+.note-panel {
+  padding: 22px;
+}
+
+.side-panel {
+  position: sticky;
+  top: 16px;
+}
+
+.day-filter {
+  margin-top: 16px;
+}
+
+.progress-box {
+  margin-top: 22px;
+  padding: 16px;
+  border: 1px solid rgba(41, 69, 104, 0.16);
+  background: rgba(255, 255, 255, 0.66);
+  border-radius: var(--radius);
+}
+
+.progress-box > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: center;
+}
+
+.progress-box strong {
+  color: var(--emerald-dark);
+}
+
+.progress-track {
+  height: 12px;
+  margin-top: 12px;
+  overflow: hidden;
+  background: rgba(18, 102, 90, 0.13);
+  border-radius: 999px;
+}
+
+.progress-track span {
+  display: block;
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--emerald), var(--gold));
+  transition: width 220ms ease;
+}
+
+.text-btn {
+  width: 100%;
+  margin-top: 14px;
+  color: var(--coral);
+  background: rgba(185, 94, 74, 0.08);
+  font-weight: 900;
+}
+
+.timeline {
+  margin-top: 20px;
+}
+
+.timeline-item {
+  flex: 1 1 220px;
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  padding: 13px;
+  text-align: right;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--line);
+}
+
+.timeline-item.active {
+  background: #f2fbf8;
+  border-color: rgba(18, 102, 90, 0.45);
+}
+
+.timeline-item.done {
+  background: rgba(18, 102, 90, 0.08);
+}
+
+.timeline-index {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius);
+  color: #fff;
+  background: var(--indigo);
+  font-weight: 900;
+}
+
+.timeline-item.active .timeline-index {
+  background: var(--emerald);
+}
+
+.timeline-item strong {
+  display: block;
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.detail-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 18px;
+  align-items: start;
+}
+
+.step-detail {
+  display: grid;
+  grid-template-columns: minmax(270px, 0.78fr) minmax(0, 1fr);
+  gap: 22px;
+}
+
+.detail-image {
+  min-height: 360px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #d9d4cd;
+}
+
+.detail-image img {
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  object-fit: cover;
+  display: block;
+}
+
+.detail-copy {
+  align-self: center;
+}
+
+.detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.detail-meta span {
+  padding: 7px 11px;
+  color: var(--emerald-dark);
+  background: rgba(18, 102, 90, 0.1);
+  border-radius: 999px;
+  font-weight: 900;
+}
+
+.step-detail h3 {
+  font-size: clamp(1.55rem, 3vw, 2.5rem);
+  color: var(--emerald-dark);
+}
+
+.tags {
+  margin: 16px 0 20px;
+}
+
+.tag {
+  padding: 7px 10px;
+  color: var(--indigo);
+  background: rgba(41, 69, 104, 0.1);
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.88rem;
+}
+
+.step-actions button {
+  padding: 11px 14px;
+  border-radius: var(--radius);
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.done-btn {
+  color: #fff;
+  background: var(--emerald);
+}
+
+.media-btn {
+  color: var(--indigo);
+  background: rgba(41, 69, 104, 0.1);
+}
+
+.route-map {
+  margin-top: 18px;
+}
+
+.route-node {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  padding: 12px;
+  background: #fff;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  text-align: right;
+}
+
+.route-node.active {
+  border-color: var(--gold);
+  background: rgba(196, 144, 63, 0.12);
+}
+
+.route-node span {
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+.media-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 18px;
+  align-items: start;
+  margin-top: 18px;
+}
+
+.video-card {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.video-frame {
+  background: #121b20;
+  aspect-ratio: 16 / 9;
+}
+
+.video-thumb {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: hidden;
+  color: #fff;
+  text-decoration: none;
+}
+
+.video-thumb img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.video-thumb::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(6, 14, 18, 0.08), rgba(6, 14, 18, 0.42));
+}
+
+.play-badge {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 78px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  border-radius: var(--radius);
+  background: #d92525;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.24);
+}
+
+.play-badge::before {
+  content: "";
+  width: 0;
+  height: 0;
+  margin-right: 4px;
+  border-top: 12px solid transparent;
+  border-bottom: 12px solid transparent;
+  border-right: 0;
+  border-left: 18px solid #fff;
+}
+
+.watch-label {
+  position: absolute;
+  right: 18px;
+  bottom: 16px;
+  padding: 8px 11px;
+  border-radius: var(--radius);
+  background: rgba(255, 250, 243, 0.92);
+  color: var(--emerald-dark);
+  font-weight: 900;
+}
+
+.video-copy {
+  padding: 18px;
+}
+
+.video-copy h3 {
+  color: var(--emerald-dark);
+  font-size: 1.35rem;
+}
+
+.media-info {
+  margin: 0 18px 18px;
+  display: grid;
+  gap: 14px;
+}
+
+.watch-guide,
+.chapter-strip,
+.step-reminder {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(255, 250, 243, 0.78);
+}
+
+.watch-guide,
+.step-reminder {
+  padding: 14px;
+}
+
+.guide-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+.guide-head h4,
+.step-reminder h4,
+.chapter-card strong {
+  margin: 0;
+  font-family: "Readex Pro", "Cairo", sans-serif;
+  color: var(--emerald-dark);
+  line-height: 1.35;
+}
+
+.guide-head span {
+  color: var(--coral);
+  font-size: 0.84rem;
+  font-weight: 900;
+}
+
+.guide-tabs {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.guide-tab {
+  min-height: 38px;
+  padding: 8px 11px;
+  border-radius: var(--radius);
+  background: #fff;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  cursor: pointer;
+  font-weight: 900;
+}
+
+.guide-tab.active {
+  background: var(--emerald);
+  border-color: var(--emerald);
+  color: #fff;
+}
+
+.guide-output {
+  margin: 12px 0 0;
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+.chapter-strip {
+  padding: 10px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.chapter-card {
+  min-height: 118px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  overflow: hidden;
+  padding: 12px;
+  border-radius: var(--radius);
+  color: #fff;
+  text-decoration: none;
+  background: var(--emerald-dark);
+}
+
+.chapter-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.04), rgba(0, 0, 0, 0.68)),
+    var(--chapter-image);
+  background-size: cover;
+  background-position: center;
+  transition: transform 180ms ease;
+}
+
+.chapter-card:hover::before {
+  transform: scale(1.05);
+}
+
+.chapter-card span,
+.chapter-card strong {
+  position: relative;
+}
+
+.chapter-card span {
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.chapter-card strong {
+  margin-top: 3px;
+  color: #fff;
+  font-size: 0.92rem;
+}
+
+.step-reminder ul {
+  margin: 10px 0 0;
+  padding: 0 20px 0 0;
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+.stage-board {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.stage-card {
+  min-height: 132px;
+  padding: 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.stage-card.wide {
+  grid-column: 1 / -1;
+}
+
+.stage-card span {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--coral);
+  font-size: 0.82rem;
+  font-weight: 900;
+}
+
+.stage-card strong {
+  display: block;
+  color: var(--emerald-dark);
+  font-family: "Readex Pro", "Cairo", sans-serif;
+  line-height: 1.45;
+}
+
+.stage-card p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.mini-meter {
+  height: 10px;
+  margin-top: 12px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(18, 102, 90, 0.12);
+}
+
+.mini-meter span {
+  height: 100%;
+  margin: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--emerald), var(--gold));
+}
+
+.mistake-list {
+  margin: 10px 0 0;
+  padding: 0 20px 0 0;
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+.gallery {
+  align-content: start;
+}
+
+.gallery-card {
+  width: 100%;
+  overflow: hidden;
+  padding: 0;
+  background: #fff;
+  border: 1px solid var(--line);
+  text-align: right;
+}
+
+.gallery-card.active {
+  border-color: var(--emerald);
+}
+
+.gallery-card img {
+  width: 100%;
+  height: 126px;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-card div {
+  padding: 11px 12px;
+}
+
+.gallery-card strong {
+  display: block;
+  margin-top: 2px;
+  color: var(--ink);
+}
+
+.knowledge-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.note-panel ul {
+  margin: 16px 0 0;
+  padding: 0 20px 0 0;
+}
+
+.note-panel.alert {
+  border-color: rgba(185, 94, 74, 0.28);
+  background: rgba(255, 247, 244, 0.9);
+}
+
+.quiz {
+  margin-top: 16px;
+  display: grid;
+  gap: 10px;
+}
+
+.quiz p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.quiz button {
+  padding: 11px 12px;
+  background: #fff;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  text-align: right;
+}
+
+.quiz button.correct {
+  background: rgba(18, 102, 90, 0.12);
+  border-color: rgba(18, 102, 90, 0.35);
+}
+
+.quiz button.wrong {
+  background: rgba(185, 94, 74, 0.12);
+  border-color: rgba(185, 94, 74, 0.35);
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  padding: 18px 20px;
+}
+
+.footer p {
+  margin: 0;
+}
+
+.signature {
+  display: block;
+  margin-top: 8px;
+  color: var(--emerald-dark);
+  font-family: "Readex Pro", "Cairo", sans-serif;
+}
+
+.footer a {
+  color: var(--emerald-dark);
+  font-weight: 900;
+  text-decoration: none;
+}
+
+@media (max-width: 980px) {
+  .hero,
+  .control-band,
+  .dashboard-grid,
+  .detail-layout,
+  .step-detail,
+  .media-grid,
+  .knowledge-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: 0;
+  }
+
+  .hero-media {
+    min-height: 320px;
+  }
+
+  .side-panel {
+    position: static;
+  }
+}
+
+@media (max-width: 620px) {
+  .page-shell {
+    width: min(100% - 20px, 1240px);
+    padding-top: 10px;
+  }
+
+  .hero-copy,
+  .side-panel,
+  .journey-panel,
+  .step-detail,
+  .route-card,
+  .media-section,
+  .note-panel,
+  .control-band {
+    padding: 16px;
+  }
+
+  h1 {
+    font-size: 2.55rem;
+  }
+
+  .timeline-item {
+    flex-basis: 100%;
+  }
+
+  .chapter-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .stage-board {
+    grid-template-columns: 1fr;
+  }
+
+  .footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+</style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero" id="top">
+      <div class="hero-media" aria-label="الكعبة المشرفة أثناء الطواف">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Edited%20Great%20Mosque%20of%20Mecca1%205-2019-ccsa4.0%20%28cropped%29.jpg" alt="المسجد الحرام والكعبة المشرفة" />
+      </div>
+      <div class="hero-copy">
+        <p class="eyebrow">رحلة تعليمية تفاعلية</p>
+        <h1>مناسك الحج خطوة بخطوة</h1>
+        <p class="hero-text">
+          لوحة عربية تجمع الترتيب الزمني للمناسك، صورًا حقيقية، فيديوهات قصيرة، ومتابعة تقدم تساعدك على تصور الرحلة من الإحرام حتى طواف الوداع.
+        </p>
+        <div class="hero-actions">
+          <button class="primary-btn" type="button" data-scroll="#journey">ابدأ الرحلة</button>
+          <button class="ghost-btn" type="button" data-scroll="#media">شاهد الوسائط</button>
+        </div>
+        <div class="hero-stats" aria-label="إحصاءات الداشبورد">
+          <article>
+            <span>خطوات رئيسية</span>
+            <strong>8</strong>
+          </article>
+          <article>
+            <span>أيام المناسك</span>
+            <strong>5</strong>
+          </article>
+          <article>
+            <span>أنواع النسك</span>
+            <strong>3</strong>
+          </article>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="control-band" aria-label="اختيار نوع النسك">
+        <div class="section-title compact">
+          <p>قبل البداية</p>
+          <h2>اختر نوع النسك لعرض الفروق بسرعة</h2>
+        </div>
+        <div class="rite-switcher" id="rite-switcher"></div>
+        <article class="rite-output" id="rite-output"></article>
+      </section>
+
+      <section class="dashboard-grid" id="journey">
+        <aside class="side-panel">
+          <div class="section-title compact">
+            <p>الأيام</p>
+            <h2>فلترة المسار</h2>
+          </div>
+          <div class="day-filter" id="day-filter"></div>
+          <div class="progress-box">
+            <div>
+              <span>تقدم المتابعة</span>
+              <strong id="progress-text">0 / 8</strong>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <span id="progress-fill"></span>
+            </div>
+            <button class="text-btn" type="button" id="reset-progress">إعادة ضبط المتابعة</button>
+          </div>
+        </aside>
+
+        <section class="journey-panel">
+          <div class="section-title">
+            <p>المسار الزمني</p>
+            <h2>تنقّل بين المناسك بالترتيب</h2>
+          </div>
+          <div class="timeline" id="timeline"></div>
+        </section>
+      </section>
+
+      <section class="detail-layout">
+        <article class="step-detail" id="step-detail"></article>
+        <aside class="route-card">
+          <div class="section-title compact">
+            <p>خريطة ذهنية</p>
+            <h2>من موضع إلى موضع</h2>
+          </div>
+          <div class="route-map" id="route-map"></div>
+        </aside>
+      </section>
+
+      <section class="media-section" id="media">
+        <div class="section-title">
+          <p>صور وفيديوهات</p>
+          <h2>مشاهد مرئية من كل مرحلة</h2>
+        </div>
+        <div class="media-grid">
+          <article class="video-card">
+            <div class="video-frame" id="main-video" aria-label="الفيديو المختار"></div>
+            <div class="video-copy">
+              <p id="video-kicker">فيديو مختار</p>
+              <h3 id="video-title"></h3>
+              <p id="video-description"></p>
+            </div>
+            <div class="media-info" id="media-info"></div>
+          </article>
+          <div class="gallery" id="gallery"></div>
+        </div>
+      </section>
+
+      <section class="knowledge-grid">
+        <article class="note-panel">
+          <div class="section-title compact">
+            <p>أعمال أساسية</p>
+            <h2>ما لا يفوتك في التصور العام</h2>
+          </div>
+          <ul id="essentials-list"></ul>
+        </article>
+        <article class="note-panel alert">
+          <div class="section-title compact">
+            <p>تنبيه</p>
+            <h2>محظورات الإحرام بإيجاز</h2>
+          </div>
+          <ul id="limits-list"></ul>
+        </article>
+        <article class="note-panel">
+          <div class="section-title compact">
+            <p>مراجعة سريعة</p>
+            <h2>اختبر ترتيبك للمناسك</h2>
+          </div>
+          <div class="quiz" id="quiz"></div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div>
+        <p>المحتوى تعليمي مختصر، وللتفاصيل الفقهية الدقيقة اتبع إرشادات حملتك والجهات الشرعية المختصة.</p>
+        <strong class="signature">تصميم وإعداد: محمد الأنصاري</strong>
+      </div>
+      <a href="https://hajj.nusuk.sa/nusuk/hajj-rituals" target="_blank" rel="noreferrer">مرجع المناسك الرسمي: Nusuk</a>
+    </footer>
+  </div>
+
+  <script>
+const filePath = (name) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(name)}`;
+
+const steps = [
+  {
+    id: "ihram",
+    day: "قبل 8 ذو الحجة",
+    place: "الميقات",
+    title: "الإحرام والنية",
+    summary: "يدخل الحاج في النسك من الميقات، يعلن النية ويلبي، ويلتزم بآداب ومحظورات الإحرام.",
+    focus: ["النية", "التلبية", "الاستعداد"],
+    image: filePath("Pilgrims at Megat al Sail.jpg"),
+    videoId: "hb2KwtxJpj8",
+    videoTitle: "مناسك الحج تطبيق عملي",
+    videoDescription: "شرح عربي تطبيقي يساعد على فهم ترتيب المناسك قبل الدخول في تفاصيل كل مرحلة."
+  },
+  {
+    id: "tawaf-qudum",
+    day: "الوصول إلى مكة",
+    place: "المسجد الحرام",
+    title: "الطواف حول الكعبة",
+    summary: "يطوف الحاج سبعة أشواط حول الكعبة، ويكون الطواف بداية مركزية في الرحلة التعبدية.",
+    focus: ["سبعة أشواط", "سكينة", "دعاء"],
+    image: filePath("Tawaf around Kaaba 02.jpg"),
+    videoId: "hb2KwtxJpj8",
+    videoTitle: "شرح عربي للطواف ضمن مناسك الحج",
+    videoDescription: "فيديو عربي يربط الطواف بباقي أعمال الحج في ترتيب واضح."
+  },
+  {
+    id: "sai",
+    day: "الوصول إلى مكة",
+    place: "الصفا والمروة",
+    title: "السعي بين الصفا والمروة",
+    summary: "يسعى الحاج سبعة أشواط بين الصفا والمروة، استحضارًا لقصة هاجر عليها السلام وبحثها عن الماء.",
+    focus: ["سبعة أشواط", "تذكر", "ثبات"],
+    image: filePath("Sa'y between Safa and Marwa 01.jpg"),
+    videoId: "hb2KwtxJpj8",
+    videoTitle: "شرح عربي لمناسك الحج والسعي",
+    videoDescription: "يعرض الفيديو شرحًا عربيًا عمليًا للمناسك، ومنها الطواف والسعي."
+  },
+  {
+    id: "mina",
+    day: "8 ذو الحجة",
+    place: "منى",
+    title: "المبيت في منى",
+    summary: "يتوجه الحجاج إلى منى في يوم التروية، ويقضون الوقت في الصلاة والذكر والاستعداد ليوم عرفة.",
+    focus: ["يوم التروية", "صلاة", "هدوء"],
+    image: filePath("Mina's tents.JPG"),
+    videoId: "hb2KwtxJpj8",
+    videoTitle: "شرح عربي ليوم التروية ومنى",
+    videoDescription: "الفيديو يوضح موقع منى ضمن التسلسل العام لأعمال الحج."
+  },
+  {
+    id: "arafat",
+    day: "9 ذو الحجة",
+    place: "عرفات",
+    title: "الوقوف بعرفة",
+    summary: "ذروة الحج تكون في عرفة يوم التاسع من ذي الحجة، حيث يقف الحجاج للدعاء والذكر حتى الغروب.",
+    focus: ["ركن الحج", "دعاء", "مغفرة"],
+    image: filePath("The day of Arafat is for reflection - Flickr - Al Jazeera English.jpg"),
+    videoId: "hb2KwtxJpj8",
+    videoTitle: "شرح عربي ليوم عرفة",
+    videoDescription: "شرح عربي عملي يضع الوقوف بعرفة في موضعه الصحيح من رحلة الحج."
+  },
+  {
+    id: "muzdalifah",
+    day: "ليلة 10 ذو الحجة",
+    place: "مزدلفة",
+    title: "المبيت بمزدلفة وجمع الحصى",
+    summary: "بعد الغروب ينتقل الحجاج إلى مزدلفة، يبيتون هناك ويجمعون الحصى استعدادًا لرمي الجمرات.",
+    focus: ["مبيت", "حصى", "استعداد"],
+    image: filePath("Mabit in Muzdalifah.JPG"),
+    videoId: "hb2KwtxJpj8",
+    videoTitle: "شرح عربي لمزدلفة وجمع الحصى",
+    videoDescription: "الفيديو يشرح انتقال الحاج بعد عرفة واستعداداته لرمي الجمرات."
+  },
+  {
+    id: "jamarat",
+    day: "10 ذو الحجة",
+    place: "منى",
+    title: "رمي جمرة العقبة والحلق أو التقصير",
+    summary: "يرمي الحاج جمرة العقبة، ثم يتحلل بالحلق أو التقصير، ويكون الهدي واجبًا في بعض أنواع النسك.",
+    focus: ["رمي", "تحلل", "هدي"],
+    image: filePath("Jamarat Day in Mina - Flickr - Al Jazeera English.jpg"),
+    videoId: "hb2KwtxJpj8",
+    videoTitle: "شرح عربي لرمي الجمرات",
+    videoDescription: "شرح عربي يوضح موضع الرمي والتحلل في أعمال يوم النحر."
+  },
+  {
+    id: "ifada-wadaa",
+    day: "10 إلى 13 ذو الحجة",
+    place: "مكة ومنى",
+    title: "طواف الإفاضة ثم أيام التشريق والوداع",
+    summary: "يعود الحاج إلى مكة لطواف الإفاضة والسعي لمن يلزمه، ثم يرمي الجمرات في أيام التشريق، ويختم بطواف الوداع قبل السفر.",
+    focus: ["إفاضة", "تشريق", "وداع"],
+    image: filePath("Before the Hajj is complete, pilgrims must return to Mecca to perform a \"farewell tawaf\" around the Kaaba. - Flickr - Al Jazeera English.jpg"),
+    videoId: "hb2KwtxJpj8",
+    videoTitle: "شرح عربي لطواف الإفاضة والوداع",
+    videoDescription: "الفيديو يلخص خواتيم المناسك وعلاقتها بأيام التشريق والوداع."
+  }
+];
+
+const rites = [
+  {
+    id: "tamattu",
+    title: "التمتع",
+    text: "يبدأ بعمرة مستقلة ثم يتحلل منها، وبعدها يحرم للحج من مكة عند دخول وقته. غالبًا هو الأسهل لكثير من القادمين، ويلزم فيه الهدي."
+  },
+  {
+    id: "ifrad",
+    title: "الإفراد",
+    text: "يحرم الحاج بالحج وحده من البداية، ولا يلزمه هدي بسبب النسك نفسه. يناسب من يريد أداء الحج دون عمرة مرتبطة به."
+  },
+  {
+    id: "qiran",
+    title: "القران",
+    text: "يجمع الحاج بين الحج والعمرة في إحرام واحد، وأعماله قريبة من المفرد مع لزوم الهدي."
+  }
+];
+
+const dayOptions = ["الكل", "الوصول إلى مكة", "8 ذو الحجة", "9 ذو الحجة", "ليلة 10 ذو الحجة", "10 ذو الحجة", "10 إلى 13 ذو الحجة"];
+const essentials = ["الإحرام والنية من الميقات", "الوقوف بعرفة في يومه", "طواف الإفاضة بعد عرفة ومزدلفة", "السعي لمن كان عليه سعي", "رمي الجمرات في مواضعها وأيامها", "طواف الوداع قبل مغادرة مكة لغير أهلها"];
+const limits = ["تجنب الجدال والخصام والرفث", "عدم قص الشعر أو الأظافر أثناء الإحرام", "عدم استعمال الطيب بعد الدخول في الإحرام", "التزام لباس الإحرام للرجال وتجنب المخيط المعتاد", "ترك الصيد وإيذاء الكائنات في الحرم"];
+const quizItems = [
+  { question: "ما اليوم الذي يكون فيه الوقوف بعرفة؟", answer: "9 ذو الحجة", options: ["8 ذو الحجة", "9 ذو الحجة", "10 ذو الحجة"] },
+  { question: "متى يجمع الحاج حصى الرمي غالبًا؟", answer: "في مزدلفة", options: ["في مزدلفة", "داخل المطاف", "عند الصفا"] }
+];
+const guideModes = [
+  { id: "before", label: "قبل المشاهدة" },
+  { id: "during", label: "أثناء المشاهدة" },
+  { id: "after", label: "بعد المشاهدة" }
+];
+const guideText = {
+  before: "ابدأ بتحديد موضع الخطوة في الرحلة: هل هي قبل عرفة، يوم عرفة، بعد عرفة، أم في أيام التشريق؟ هذا يجعل الفيديو أسهل في المتابعة.",
+  during: "أثناء المشاهدة ركّز على ثلاثة أشياء: المكان، العمل المطلوب، وما الذي يأتي بعده مباشرة. اضغط على بطاقات الصور لتنتقل بين المراحل.",
+  after: "بعد المشاهدة علّم الخطوة كمكتملة، ثم جرّب الاختبار السريع أسفل الصفحة للتأكد أن ترتيب المناسك صار واضحًا."
+};
+const chapters = [
+  { label: "بداية سريعة", title: "ترتيب المناسك", time: 0 },
+  { label: "جزء تطبيقي", title: "من الإحرام إلى عرفة", time: 210 },
+  { label: "مراجعة", title: "بعد عرفة والوداع", time: 520 }
+];
+const commonMistakes = [
+  "خلط ترتيب المناسك بين عرفة ومزدلفة ومنى.",
+  "نسيان ربط كل عمل بيومه ومكانه.",
+  "مشاهدة الفيديو دون تلخيص الخطوة التالية."
+];
+
+let selectedStep = steps[0].id;
+let selectedDay = "الكل";
+let selectedRite = rites[0].id;
+let completed = new Set(JSON.parse(localStorage.getItem("hajj-dashboard-progress") || "[]"));
+
+const timelineEl = document.querySelector("#timeline");
+const stepDetailEl = document.querySelector("#step-detail");
+const dayFilterEl = document.querySelector("#day-filter");
+const riteSwitcherEl = document.querySelector("#rite-switcher");
+const riteOutputEl = document.querySelector("#rite-output");
+const routeMapEl = document.querySelector("#route-map");
+const progressTextEl = document.querySelector("#progress-text");
+const progressFillEl = document.querySelector("#progress-fill");
+const mainVideoEl = document.querySelector("#main-video");
+const mediaInfoEl = document.querySelector("#media-info");
+const videoTitleEl = document.querySelector("#video-title");
+const videoDescriptionEl = document.querySelector("#video-description");
+const galleryEl = document.querySelector("#gallery");
+let selectedGuideMode = "before";
+
+function saveProgress() {
+  localStorage.setItem("hajj-dashboard-progress", JSON.stringify([...completed]));
+}
+
+function currentStep() {
+  return steps.find((step) => step.id === selectedStep) || steps[0];
+}
+
+function filteredSteps() {
+  if (selectedDay === "الكل") return steps;
+  return steps.filter((step) => step.day === selectedDay);
+}
+
+function renderRites() {
+  riteSwitcherEl.innerHTML = rites.map((rite) => `
+    <button class="chip ${rite.id === selectedRite ? "active" : ""}" type="button" data-rite="${rite.id}">
+      ${rite.title}
+    </button>
+  `).join("");
+
+  const rite = rites.find((item) => item.id === selectedRite);
+  riteOutputEl.innerHTML = `<h3>${rite.title}</h3><p>${rite.text}</p>`;
+
+  riteSwitcherEl.querySelectorAll("button").forEach((button) => {
+    button.addEventListener("click", () => {
+      selectedRite = button.dataset.rite;
+      renderRites();
+    });
+  });
+}
+
+function renderDayFilter() {
+  dayFilterEl.innerHTML = dayOptions.map((day) => `
+    <button class="chip ${day === selectedDay ? "active" : ""}" type="button" data-day="${day}">
+      ${day}
+    </button>
+  `).join("");
+
+  dayFilterEl.querySelectorAll("button").forEach((button) => {
+    button.addEventListener("click", () => {
+      selectedDay = button.dataset.day;
+      const available = filteredSteps();
+      if (!available.some((step) => step.id === selectedStep)) {
+        selectedStep = available[0]?.id || steps[0].id;
+      }
+      render();
+    });
+  });
+}
+
+function renderTimeline() {
+  timelineEl.innerHTML = filteredSteps().map((step) => {
+    const index = steps.findIndex((item) => item.id === step.id) + 1;
+    return `
+      <button class="timeline-item ${step.id === selectedStep ? "active" : ""} ${completed.has(step.id) ? "done" : ""}" type="button" data-step="${step.id}">
+        <span class="timeline-index">${index}</span>
+        <span>
+          <small>${step.day} · ${step.place}</small>
+          <strong>${step.title}</strong>
+        </span>
+      </button>
+    `;
+  }).join("");
+
+  timelineEl.querySelectorAll("button").forEach((button) => {
+    button.addEventListener("click", () => {
+      selectedStep = button.dataset.step;
+      render();
+    });
+  });
+}
+
+function renderDetail() {
+  const step = currentStep();
+  stepDetailEl.innerHTML = `
+    <div class="detail-image">
+      <img src="${step.image}" alt="${step.title}" />
+    </div>
+    <div class="detail-copy">
+      <div class="detail-meta">
+        <span>${step.day}</span>
+        <span>${step.place}</span>
+      </div>
+      <h3>${step.title}</h3>
+      <p>${step.summary}</p>
+      <div class="tags">
+        ${step.focus.map((item) => `<span class="tag">${item}</span>`).join("")}
+      </div>
+      <div class="step-actions">
+        <button class="done-btn" type="button" id="toggle-done">${completed.has(step.id) ? "تمت المتابعة" : "علّمها كمكتملة"}</button>
+        <button class="media-btn" type="button" data-scroll="#media">عرض الصورة والفيديو</button>
+      </div>
+    </div>
+  `;
+
+  document.querySelector("#toggle-done").addEventListener("click", () => {
+    if (completed.has(step.id)) completed.delete(step.id);
+    else completed.add(step.id);
+    saveProgress();
+    render();
+  });
+
+  stepDetailEl.querySelector("[data-scroll]").addEventListener("click", handleScroll);
+}
+
+function renderRoute() {
+  routeMapEl.innerHTML = steps.map((step, index) => `
+    <button class="route-node ${step.id === selectedStep ? "active" : ""}" type="button" data-step="${step.id}">
+      <strong>${step.place}</strong>
+      <span>${index + 1}</span>
+    </button>
+  `).join("");
+
+  routeMapEl.querySelectorAll("button").forEach((button) => {
+    button.addEventListener("click", () => {
+      selectedStep = button.dataset.step;
+      selectedDay = "الكل";
+      render();
+    });
+  });
+}
+
+function renderMedia() {
+  const step = currentStep();
+  const thumbnail = `https://img.youtube.com/vi/${step.videoId}/hqdefault.jpg`;
+  const youtubeUrl = `https://www.youtube.com/watch?v=${step.videoId}`;
+  mainVideoEl.innerHTML = `
+    <a class="video-thumb" href="${youtubeUrl}" target="_blank" rel="noreferrer" aria-label="مشاهدة ${step.videoTitle} على يوتيوب">
+      <img src="${thumbnail}" alt="${step.videoTitle}" loading="lazy" />
+      <span class="play-badge" aria-hidden="true"></span>
+      <span class="watch-label">مشاهدة الفيديو</span>
+    </a>
+  `;
+  videoTitleEl.textContent = step.videoTitle;
+  videoDescriptionEl.textContent = step.videoDescription;
+  renderMediaInfo(step, thumbnail);
+
+  galleryEl.innerHTML = steps.map((item) => `
+    <button class="gallery-card ${item.id === selectedStep ? "active" : ""}" type="button" data-step="${item.id}">
+      <img src="${item.image}" alt="${item.title}" loading="lazy" />
+      <div>
+        <span>${item.day}</span>
+        <strong>${item.title}</strong>
+      </div>
+    </button>
+  `).join("");
+
+  galleryEl.querySelectorAll("button").forEach((button) => {
+    button.addEventListener("click", () => {
+      selectedStep = button.dataset.step;
+      render();
+      document.querySelector("#media").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+}
+
+function renderMediaInfo(step, thumbnail) {
+  const reminderItems = step.focus.map((item) => `<li>${item}</li>`).join("");
+  const stepIndex = steps.findIndex((item) => item.id === step.id);
+  const nextStep = steps[stepIndex + 1] || steps[0];
+  const stagePercent = Math.round(((stepIndex + 1) / steps.length) * 100);
+  mediaInfoEl.innerHTML = `
+    <section class="watch-guide" aria-label="دليل مشاهدة تفاعلي">
+      <div class="guide-head">
+        <h4>دليل مشاهدة تفاعلي</h4>
+        <span>${step.place}</span>
+      </div>
+      <div class="guide-tabs">
+        ${guideModes.map((mode) => `
+          <button class="guide-tab ${mode.id === selectedGuideMode ? "active" : ""}" type="button" data-guide="${mode.id}">
+            ${mode.label}
+          </button>
+        `).join("")}
+      </div>
+      <p class="guide-output">${guideText[selectedGuideMode]}</p>
+    </section>
+    <section class="chapter-strip" aria-label="مقاطع سريعة من الفيديو">
+      ${chapters.map((chapter) => `
+        <a class="chapter-card" href="https://www.youtube.com/watch?v=${step.videoId}&t=${chapter.time}s" target="_blank" rel="noreferrer" style="--chapter-image: url('${thumbnail}')">
+          <span>${chapter.label}</span>
+          <strong>${chapter.title}</strong>
+        </a>
+      `).join("")}
+    </section>
+    <section class="step-reminder" aria-label="معلومة عن المرحلة الحالية">
+      <h4>ركّز في هذه المرحلة على:</h4>
+      <ul>${reminderItems}</ul>
+    </section>
+    <section class="stage-board" aria-label="لوحة متابعة المرحلة">
+      <article class="stage-card">
+        <span>موقعك الآن</span>
+        <strong>${step.title}</strong>
+        <p>${step.day} · ${step.place}</p>
+        <div class="mini-meter" aria-hidden="true"><span style="width: ${stagePercent}%"></span></div>
+      </article>
+      <article class="stage-card">
+        <span>الخطوة التالية</span>
+        <strong>${nextStep.title}</strong>
+        <p>${nextStep.day} · ${nextStep.place}</p>
+      </article>
+      <article class="stage-card wide">
+        <span>أخطاء شائعة أثناء التعلم</span>
+        <ul class="mistake-list">
+          ${commonMistakes.map((item) => `<li>${item}</li>`).join("")}
+        </ul>
+      </article>
+    </section>
+  `;
+
+  mediaInfoEl.querySelectorAll("[data-guide]").forEach((button) => {
+    button.addEventListener("click", () => {
+      selectedGuideMode = button.dataset.guide;
+      renderMediaInfo(step, thumbnail);
+    });
+  });
+}
+
+function renderProgress() {
+  progressTextEl.textContent = `${completed.size} / ${steps.length}`;
+  progressFillEl.style.width = `${(completed.size / steps.length) * 100}%`;
+}
+
+function renderLists() {
+  document.querySelector("#essentials-list").innerHTML = essentials.map((item) => `<li>${item}</li>`).join("");
+  document.querySelector("#limits-list").innerHTML = limits.map((item) => `<li>${item}</li>`).join("");
+}
+
+function renderQuiz() {
+  const quizEl = document.querySelector("#quiz");
+  quizEl.innerHTML = quizItems.map((item, index) => `
+    <div class="quiz-item">
+      <p>${item.question}</p>
+      ${item.options.map((option) => `<button type="button" data-answer="${option}" data-index="${index}">${option}</button>`).join("")}
+    </div>
+  `).join("");
+
+  quizEl.querySelectorAll("button").forEach((button) => {
+    button.addEventListener("click", () => {
+      const item = quizItems[Number(button.dataset.index)];
+      button.parentElement.querySelectorAll("button").forEach((sibling) => {
+        sibling.classList.remove("correct", "wrong");
+        if (sibling.dataset.answer === item.answer) sibling.classList.add("correct");
+      });
+      if (button.dataset.answer !== item.answer) button.classList.add("wrong");
+    });
+  });
+}
+
+function handleScroll(event) {
+  const target = event.currentTarget.dataset.scroll;
+  if (!target) return;
+  document.querySelector(target)?.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function render() {
+  renderRites();
+  renderDayFilter();
+  renderTimeline();
+  renderDetail();
+  renderRoute();
+  renderMedia();
+  renderProgress();
+}
+
+document.querySelectorAll("[data-scroll]").forEach((button) => {
+  button.addEventListener("click", handleScroll);
+});
+
+document.querySelector("#reset-progress").addEventListener("click", () => {
+  completed = new Set();
+  saveProgress();
+  render();
+});
+
+renderLists();
+renderQuiz();
+render();
+
+</script>
+</body>
+</html>
